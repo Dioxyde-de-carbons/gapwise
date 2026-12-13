@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "name": "Gear shaft end play",
+  "units": "mm",
+  "description": "Axial gap between the gear hub and the retaining ring on a stepped shaft.",
+  "dimensions": [
+    {
+      "id": "shaft",
+      "name": "Shoulder to ring groove",
+      "nominal": 40.3,
+      "plus": 0.05,
+      "minus": 0.05,
+      "direction": 1,
+      "distribution": "normal",
+      "sigma": 3,
+      "note": "Turned"
+    },
+    {
+      "id": "bearing",
+      "name": "Bearing width",
+      "nominal": 12,
+      "plus": 0,
+      "minus": 0.12,
+      "direction": -1,
+      "distribution": "uniform",
+      "sigma": 3,
+      "note": "Catalogue part"
+    },
+    {
+      "id": "spacer",
+      "name": "Spacer",
+      "nominal": 8,
+      "plus": 0.05,
+      "minus": 0.05,
+      "direction": -1,
+      "distribution": "normal",
+      "sigma": 3
+    },
+    {
+      "id": "gear",
+      "name": "Gear hub length",
+      "nominal": 20,
+      "plus": 0.08,
+      "minus": 0.08,
+      "direction": -1,
+      "distribution": "normal",
+      "sigma": 3
+    }
+  ],
+  "spec": {
+    "lower": 0.05,
+    "upper": 0.6
+  },
+  "monteCarlo": {
+    "samples": 100000,
+    "seed": 1
+  },
+  "targetCpk": 1.33
+}

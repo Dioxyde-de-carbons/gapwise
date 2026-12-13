@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "name": "3D-printed box lid",
+  "units": "mm",
+  "description": "Will a printed lid slide into a printed box? Clearance across the opening.",
+  "dimensions": [
+    {
+      "id": "box",
+      "name": "Box opening width",
+      "nominal": 60,
+      "plus": 0.2,
+      "minus": 0.2,
+      "direction": 1,
+      "distribution": "normal",
+      "sigma": 3,
+      "note": "FDM, PLA"
+    },
+    {
+      "id": "lid",
+      "name": "Lid lip width",
+      "nominal": 59.6,
+      "plus": 0.2,
+      "minus": 0.2,
+      "direction": -1,
+      "distribution": "normal",
+      "sigma": 3,
+      "note": "FDM, PLA"
+    }
+  ],
+  "spec": {
+    "lower": 0.1,
+    "upper": 0.7
+  },
+  "monteCarlo": {
+    "samples": 100000,
+    "seed": 1
+  },
+  "targetCpk": 1.33
+}

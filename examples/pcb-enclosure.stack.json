@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "name": "PCB in enclosure",
+  "units": "mm",
+  "description": "Room left around a board that slides into rails of a molded case.",
+  "dimensions": [
+    {
+      "id": "case",
+      "name": "Case inner length",
+      "nominal": 100,
+      "plus": 0.15,
+      "minus": 0.15,
+      "direction": 1,
+      "distribution": "normal",
+      "sigma": 3,
+      "note": "Injection molded"
+    },
+    {
+      "id": "pcb",
+      "name": "PCB length",
+      "nominal": 98.5,
+      "plus": 0.2,
+      "minus": 0.2,
+      "direction": -1,
+      "distribution": "normal",
+      "sigma": 3,
+      "note": "Routed outline"
+    },
+    {
+      "id": "jack",
+      "name": "Jack overhang",
+      "nominal": 0.6,
+      "plus": 0.1,
+      "minus": 0.1,
+      "direction": -1,
+      "distribution": "uniform",
+      "sigma": 3,
+      "note": "Placement"
+    }
+  ],
+  "spec": {
+    "lower": 0.3,
+    "upper": 1.8
+  },
+  "monteCarlo": {
+    "samples": 100000,
+    "seed": 1
+  },
+  "targetCpk": 1.33
+}

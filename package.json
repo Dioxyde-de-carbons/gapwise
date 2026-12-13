@@ -1,0 +1,55 @@
+{
+  "name": "gapwise",
+  "version": "0.1.0",
+  "description": "Free, open-source tolerance stack-up analysis: worst case, RSS and Monte Carlo, in your browser or CI.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "gapwise": "./dist-cli/gapwise.mjs"
+  },
+  "files": [
+    "dist-cli",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && npm run build:cli",
+    "build:cli": "esbuild cli/bin.ts --bundle --platform=node --format=esm --target=node20 --outfile=dist-cli/gapwise.mjs --banner:js=\"#!/usr/bin/env node\" --define:__VERSION__=\\\"$npm_package_version\\\"",
+    "preview": "vite preview --port 4173 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "size": "node scripts/size.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "lz-string": "^1.5.0",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
+    "@preact/preset-vite": "^2.10.6",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/preact": "^3.2.6",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "fast-check": "^4.11.0",
+    "globals": "^17.15.0",
+    "jsdom": "^31.2.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vite": "^8.4.2",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2"
+  }
+}
