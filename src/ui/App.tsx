@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useReducer, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from 'preact/hooks';
 import { EXAMPLES, analyze, decodeShare, encodeShare, markdownReport, newStack, parseStack, serializeStack, StackError, type Stack } from '../core';
 import { reducer } from '../state';
 import { loadCurrent, loadLibrary, loadTheme, removeFromLibrary, saveCurrent, saveTheme, saveToLibrary, type Theme } from '../storage';
@@ -8,14 +8,23 @@ import { LoopDiagram } from './LoopDiagram';
 import { Results } from './Results';
 import { TitleBlock } from './TitleBlock';
 
-function initial(): { stack: Stack; notice: string | null } {
+/** Reads a share link from the address bar: a stack to open, an error to show, or nothing. */
+function readHash(): { stack?: Stack; notice?: string } {
   try {
     const shared = decodeShare(location.hash);
-    if (shared) return { stack: shared, notice: `Opened the shared stack "${shared.name}".` };
+    return shared ? { stack: shared, notice: `Opened the shared stack "${shared.name}".` } : {};
   } catch (e) {
-    return { stack: loadCurrent() ?? structuredClone(EXAMPLES[0].stack), notice: `Could not open the shared link: ${(e as Error).message}` };
+    return { notice: `Could not open the shared link: ${(e as Error).message}` };
   }
-  return { stack: loadCurrent() ?? structuredClone(EXAMPLES[0].stack), notice: null };
+}
+
+function clearHash() {
+  if (location.hash.includes('s=')) history.replaceState(null, '', location.pathname + location.search);
+}
+
+function initial(): { stack: Stack; notice: string | null } {
+  const h = readHash();
+  return { stack: h.stack ?? loadCurrent() ?? structuredClone(EXAMPLES[0].stack), notice: h.notice ?? null };
 }
 
 function download(name: string, text: string, type: string) {
@@ -51,12 +60,28 @@ export function App() {
   const analysis = useMemo(() => analyze(stack), [stack]);
   const mc = useMonteCarlo(stack);
 
-  useEffect(() => {
+  // Save right after each change, and again when the page is hidden, so a quick reload or close keeps the last edit.
+  const latest = useRef(stack);
+  useLayoutEffect(() => {
+    latest.current = stack;
     saveCurrent(stack);
   }, [stack]);
 
   useEffect(() => {
-    if (location.hash.includes('s=')) history.replaceState(null, '', location.pathname + location.search);
+    clearHash();
+    const onHash = () => {
+      const h = readHash();
+      if (h.stack) dispatch({ type: 'replace', stack: h.stack });
+      if (h.notice) setNotice(h.notice);
+      clearHash();
+    };
+    const onHide = () => saveCurrent(latest.current);
+    window.addEventListener('hashchange', onHash);
+    window.addEventListener('pagehide', onHide);
+    return () => {
+      window.removeEventListener('hashchange', onHash);
+      window.removeEventListener('pagehide', onHide);
+    };
   }, []);
 
   useEffect(() => {

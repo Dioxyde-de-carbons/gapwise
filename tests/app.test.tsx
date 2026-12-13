@@ -260,6 +260,29 @@ describe('App', () => {
   });
 });
 
+describe('share links in an open tab', () => {
+  it('opens a link pasted into a tab that already shows Gapwise', async () => {
+    render(<App />);
+    history.replaceState(null, '', `/#${encodeShare(EXAMPLES[1].stack)}`);
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+    await waitFor(() => expect(rows()).toHaveLength(4));
+    expect(location.hash).toBe('');
+    history.replaceState(null, '', '/#s=garbage!!');
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Could not open the shared link'));
+    expect(rows()).toHaveLength(4);
+    history.replaceState(null, '', '/#about');
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+    expect(location.hash).toBe('#about');
+  });
+  it('saves when the page is hidden', () => {
+    render(<App />);
+    localStorage.clear();
+    window.dispatchEvent(new Event('pagehide'));
+    expect(localStorage.getItem('gapwise:current')).toContain('3D-printed box lid');
+  });
+});
+
 function cleanup2() {
   document.body.innerHTML = '';
 }
