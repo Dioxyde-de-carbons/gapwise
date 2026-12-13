@@ -58,7 +58,13 @@ export function LoopDiagram({ stack, gap }: { stack: Stack; gap: number }) {
         })}
         <g class="vec gap">
           <line class="shaft" x1={x(0)} x2={x(pos)} y1={gapY} y2={gapY} marker-end={Math.abs(x(pos) - x(0)) > 2 ? 'url(#arrow-gap)' : undefined} />
-          <text class="gap-label" x={(x(0) + x(pos)) / 2} y={gapY + 15} text-anchor="middle">
+          <text
+            class="gap-label"
+            {...(Math.abs(x(pos) - x(0)) < 120
+              ? { x: Math.max(x(0), x(pos)) + 10, 'text-anchor': 'start' }
+              : { x: (x(0) + x(pos)) / 2, 'text-anchor': 'middle' })}
+            y={gapY + 15}
+          >
             GAP {fmt(gap, stack.units)}
           </text>
         </g>
