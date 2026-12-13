@@ -160,7 +160,7 @@ export function App() {
           </svg>
           <div>
             <h1>Gapwise</h1>
-            <p class="tag">Tolerance stack-ups · worst case · RSS · Monte Carlo</p>
+            <p class="tag">Check that parts fit before you make them.</p>
           </div>
         </div>
         <nav class="tools" aria-label="File and sharing">
@@ -281,7 +281,7 @@ export function App() {
                       {s.name}
                     </button>
                     <span class="lib-meta">
-                      {s.dimensions.length} dims · {s.units}
+                      {s.dimensions.length} {s.dimensions.length === 1 ? 'dimension' : 'dimensions'}, {s.units}
                     </span>
                     <button type="button" class="icon danger" aria-label={`Remove ${s.name} from my stacks`} onClick={() => setLibrary(removeFromLibrary(s.name))}>
                       ×

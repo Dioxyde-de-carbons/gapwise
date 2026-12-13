@@ -1,19 +1,19 @@
-/* Gapwise: technical drawing sheet (paper) and blueprint themes. */
+/* Gapwise: a whiteprint drawing sheet (diazo blue-violet ink, red-pencil markup) and its blueprint negative. */
 :root {
-  --paper: #f3efe4;
-  --paper-2: #ebe5d5;
-  --grid: rgba(29, 43, 68, 0.07);
-  --grid-major: rgba(29, 43, 68, 0.12);
-  --ink: #1d2b44;
-  --ink-2: #4b5a73;
-  --line: #1d2b44;
-  --hair: rgba(29, 43, 68, 0.35);
+  --paper: #f0f0e8;
+  --paper-2: #e4e5da;
+  --grid: rgba(45, 52, 120, 0.07);
+  --grid-major: rgba(45, 52, 120, 0.12);
+  --ink: #2d3478;
+  --ink-2: #545985;
+  --line: #2d3478;
+  --hair: rgba(45, 52, 120, 0.35);
   --accent: #c0392b;
   --ok: #2e6b3a;
   --bad: #b3261e;
-  --field: #fbf9f3;
+  --field: #fafaf6;
   --focus: #0b63ce;
-  --bar: #3d5a80;
+  --bar: #4b53a3;
   --label: 'DIN Alternate', 'Bahnschrift', 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', system-ui, sans-serif;
   --mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
   --body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -140,8 +140,13 @@ th,
 .tag,
 dt {
   font-family: var(--label);
-  letter-spacing: 0.06em;
+  letter-spacing: 0.01em;
+}
+/* Capitals only where a real drawing uses them: the sheet's name and the inspection stamps. */
+.brand h1,
+.stamp {
   text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
 .topbar {
@@ -167,7 +172,7 @@ dt {
 }
 .tag {
   margin: 4px 0 0;
-  font-size: 11.5px;
+  font-size: 14px;
   color: var(--ink-2);
 }
 .logo {
@@ -191,7 +196,7 @@ dt {
 }
 
 .btn {
-  font-size: 12.5px;
+  font-size: 14px;
   padding: 7px 11px;
   min-height: 34px;
   background: var(--field);
@@ -221,7 +226,7 @@ dt {
 .btn.small {
   min-height: 28px;
   padding: 4px 8px;
-  font-size: 11.5px;
+  font-size: 13px;
 }
 .select-btn {
   position: relative;
@@ -290,7 +295,7 @@ dt {
   margin-bottom: 10px;
 }
 .panel h2 {
-  font-size: 15px;
+  font-size: 17px;
   margin: 0;
   display: flex;
   align-items: center;
@@ -362,7 +367,7 @@ select {
   gap: 2px;
 }
 .field-label {
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--ink-2);
 }
 .field-input {
@@ -459,7 +464,7 @@ table.dims {
   border-collapse: collapse;
 }
 .dims th {
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--ink-2);
   text-align: left;
   font-weight: 600;
@@ -525,9 +530,7 @@ table.dims {
 }
 .dir-word {
   font-family: var(--label);
-  font-size: 10.5px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 12px;
 }
 .dir.closes {
   border-style: dashed;
@@ -754,7 +757,7 @@ figure svg {
   border-right: none;
 }
 dt {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--ink-2);
 }
 dd {
@@ -848,8 +851,6 @@ dd {
   place-items: center;
   background: color-mix(in srgb, var(--paper) 85%, transparent);
   font: 22px var(--label);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   pointer-events: none;
   z-index: 20;
 }
@@ -911,9 +912,7 @@ dd {
   .dims td::before {
     content: attr(data-label);
     display: block;
-    font: 10px var(--label);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font: 12px var(--label);
     color: var(--ink-2);
   }
   .dims td.c-n::before {

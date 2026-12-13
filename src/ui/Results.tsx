@@ -42,7 +42,7 @@ export function Results({ stack, analysis: a, mc, running }: Props) {
             {hasDims ? `${fmt(a.rss.min, u)} … ${fmt(a.rss.max, u)}` : '—'} <span class="unit">{u}</span>
           </p>
           <p class="meta">
-            Cpk <strong>{ratio(a.rss.cpk)}</strong> · {hasSpec ? `${ppm(1 - a.rss.yield)} ppm out` : 'no limits set'}
+            Cpk <strong>{ratio(a.rss.cpk)}</strong>, {hasSpec ? `${ppm(1 - a.rss.yield)} ppm out` : 'no limits set'}
           </p>
           <Stamp pass={hasDims && hasSpec ? a.rss.pass : null} />
         </article>
@@ -54,7 +54,7 @@ export function Results({ stack, analysis: a, mc, running }: Props) {
           <p class="meta">
             {mc ? (
               <>
-                Cpk <strong>{ratio(mc.cpk)}</strong> · {hasSpec ? `${ppm(1 - mc.yield)} ppm out` : 'no limits set'} · {mc.samples.toLocaleString('en-US')} runs
+                Cpk <strong>{ratio(mc.cpk)}</strong>, {hasSpec ? `${ppm(1 - mc.yield)} ppm out` : 'no limits set'}, {mc.samples.toLocaleString('en-US')} runs
               </>
             ) : running ? (
               'Simulating…'
