@@ -59,8 +59,18 @@ test('saves a stack file that opens again', async ({ page }, info) => {
   await file.saveAs(path);
   await page.getByRole('button', { name: 'New' }).click();
   await expect(page.getByTestId('dim-row')).toHaveCount(0);
-  await page.getByLabel('Open a stack file').setInputFiles(path);
+  await page.getByLabel('Open a stack file or an Onshape inspection table CSV').setInputFiles(path);
   await expect(page.getByTestId('dim-row')).toHaveCount(2);
+});
+
+test('imports dimensions from an Onshape inspection CSV', async ({ page }) => {
+  await page.getByLabel('Open a stack file or an Onshape inspection table CSV').setInputFiles('tests/fixtures/onshape-inspection.csv');
+  const panel = page.getByRole('region', { name: 'Pick dimensions from onshape-inspection.csv' });
+  await expect(panel.getByTestId('import-row')).toHaveCount(4);
+  const results = await new AxeBuilder({ page }).include('.import').analyze();
+  expect(results.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+  await panel.getByRole('button', { name: 'Add 3 dimensions' }).click();
+  await expect(page.getByTestId('dim-row')).toHaveCount(5);
 });
 
 test('keeps working after a reload and remembers the last stack', async ({ page }) => {

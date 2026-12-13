@@ -35,7 +35,7 @@ export function ChainTable({ stack, analysis, dispatch, onNotice }: Props & { on
         <p class="hint">Walk the loop from one side of the gap to the other. Lengths that make the gap bigger are +, lengths that make it smaller are −.</p>
       </header>
       {count === 0 ? (
-        <p class="empty">No dimensions yet. Add the first part of the chain, or open an example.</p>
+        <p class="empty">No dimensions yet. Add the first part of the chain, open an example, or open the CSV that Onshape's inspection table exports.</p>
       ) : (
         <div class="table-wrap">
           <table class="dims">

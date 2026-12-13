@@ -27,6 +27,12 @@ Stack-up tools are either a homemade Excel sheet or a CAD add-on that costs thou
 | --- | --- | --- |
 | ![](docs/screenshots/desktop-paper.png) | ![](docs/screenshots/desktop-blueprint.png) | ![](docs/screenshots/mobile-paper.png) |
 
+## From Onshape
+
+Export the inspection table of a Part Studio (overflow menu, Export to CSV, Inspection list) and open the CSV in Gapwise. It lists the length dimensions with their tolerances and leaves angles and geometric tolerances out. Tick the ones in your gap's chain, set whether each opens or closes the gap, and add them. Inch files are converted when the stack is in mm, and the other way round. A dimension with no tolerance in Onshape comes in as ±0 and starts unticked.
+
+The importer follows the columns in Onshape's help page (Type, Nominal value, Tolerance, Upper limit, Lower limit) and has not yet been tried on a file exported from Onshape. If yours doesn't load, please open an issue with the file attached.
+
 ## Stack-ups as code
 
 Save a stack as a file, commit it next to your CAD, and let CI tell you when a change breaks a fit:

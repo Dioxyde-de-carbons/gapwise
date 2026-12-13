@@ -8,3 +8,4 @@ export * from './share';
 export * from './format';
 export * from './report';
 export * from './examples';
+export * from './onshape';

@@ -1,0 +1,7 @@
+Type,Nominal value,Tolerance,Upper limit,Lower limit
+Distance,40.3 mm,±0.05 mm,40.35 mm,40.25 mm
+Distance,12 mm,+0.1/-0 mm,12.1 mm,12 mm
+Diameter,Ø8 mm,±0.02 mm,8.02 mm,7.98 mm
+Angle,90°,±0.5°,90.5°,89.5°
+Geometric tolerance,,0.05,,
+Distance,27.8 mm,,,

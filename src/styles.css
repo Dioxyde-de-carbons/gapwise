@@ -963,3 +963,34 @@ dd {
     break-inside: avoid;
   }
 }
+
+.import {
+  border-color: var(--accent);
+}
+.dims .c-pick {
+  width: 2.5rem;
+  text-align: center;
+}
+.c-pick input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--accent);
+}
+.import-note {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--ink-2);
+}
+.import .chain-foot {
+  justify-content: flex-start;
+  gap: 0.5rem;
+}
+@media (max-width: 720px) {
+  .dims td.c-pick::before {
+    display: none;
+  }
+  .dims td.c-pick {
+    width: auto;
+    text-align: left;
+  }
+}

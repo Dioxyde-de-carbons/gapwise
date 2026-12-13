@@ -1,9 +1,10 @@
 import { useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from 'preact/hooks';
-import { EXAMPLES, analyze, decodeShare, encodeShare, markdownReport, newStack, parseStack, serializeStack, StackError, type Stack } from '../core';
+import { EXAMPLES, analyze, decodeShare, encodeShare, markdownReport, newStack, parseInspectionCsv, parseStack, serializeStack, StackError, type InspectionImport, type Stack } from '../core';
 import { reducer } from '../state';
 import { loadCurrent, loadLibrary, loadTheme, removeFromLibrary, saveCurrent, saveTheme, saveToLibrary, type Theme } from '../storage';
 import { useMonteCarlo } from '../useMonteCarlo';
 import { ChainTable } from './ChainTable';
+import { ImportPanel } from './ImportPanel';
 import { LoopDiagram } from './LoopDiagram';
 import { Results } from './Results';
 import { TitleBlock } from './TitleBlock';
@@ -56,6 +57,7 @@ export function App() {
   const [library, setLibrary] = useState<Stack[]>(() => loadLibrary());
   const [theme, setTheme] = useState<Theme>(() => loadTheme());
   const [dragging, setDragging] = useState(false);
+  const [pending, setPending] = useState<{ name: string; data: InspectionImport } | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const analysis = useMemo(() => analyze(stack), [stack]);
   const mc = useMonteCarlo(stack);
@@ -113,7 +115,21 @@ export function App() {
       setNotice(`${file.name} is too large to be a stack file.`);
       return;
     }
-    openText(await file.text(), file.name);
+    const text = await file.text();
+    if (!/\.csv$/i.test(file.name)) {
+      openText(text, file.name);
+      return;
+    }
+    try {
+      const data = parseInspectionCsv(text);
+      if (data.rows.length === 0) setNotice(`${file.name} has no length dimensions to import.`);
+      else {
+        setNotice(null);
+        setPending({ name: file.name, data });
+      }
+    } catch (e) {
+      setNotice(`${file.name}: ${(e as Error).message}`);
+    }
   };
 
   const share = async () => {
@@ -198,10 +214,10 @@ export function App() {
           <input
             ref={fileRef}
             type="file"
-            accept=".json,application/json"
+            accept=".json,application/json,.csv,text/csv"
             class="sr-only"
             tabIndex={-1}
-            aria-label="Open a stack file"
+            aria-label="Open a stack file or an Onshape inspection table CSV"
             onChange={(e) => {
               const input = e.target as HTMLInputElement;
               const f = input.files?.[0];
@@ -241,6 +257,19 @@ export function App() {
       <main class="layout">
         <div class="col main-col">
           <TitleBlock stack={stack} dispatch={dispatch} />
+          {pending && (
+            <ImportPanel
+              key={pending.name}
+              name={pending.name}
+              data={pending.data}
+              units={stack.units}
+              dispatch={dispatch}
+              onDone={(message) => {
+                setPending(null);
+                setNotice(message);
+              }}
+            />
+          )}
           <ChainTable stack={stack} analysis={analysis} dispatch={dispatch} onNotice={setNotice} />
           {stack.dimensions.length > 0 && (
             <section class="panel" aria-labelledby="loop-title">
@@ -301,7 +330,7 @@ export function App() {
       </footer>
       {dragging && (
         <div class="drop" aria-hidden="true">
-          Drop a .stack.json file to open it
+          Drop a .stack.json file or an Onshape inspection table CSV
         </div>
       )}
     </div>

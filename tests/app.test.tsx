@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/preact';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -184,7 +185,7 @@ describe('App', () => {
 
   it('opens files, refuses bad or huge ones, and handles drag and drop', async () => {
     render(<App />);
-    const input = screen.getByLabelText('Open a stack file') as HTMLInputElement;
+    const input = screen.getByLabelText('Open a stack file or an Onshape inspection table CSV') as HTMLInputElement;
     const good = new File([serializeStack(EXAMPLES[1].stack)], 'shaft.stack.json', { type: 'application/json' });
     fireEvent.change(input, { target: { files: [good] } });
     await waitFor(() => expect(rows()).toHaveLength(4));
@@ -208,6 +209,33 @@ describe('App', () => {
     const lid = new File([serializeStack(EXAMPLES[0].stack)], 'lid.json');
     fireEvent.drop(sheet, { dataTransfer: { types: ['Files'], files: [lid] } });
     await waitFor(() => expect(rows()).toHaveLength(2));
+  });
+
+  it('imports picked dimensions from an Onshape inspection CSV', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const input = screen.getByLabelText('Open a stack file or an Onshape inspection table CSV') as HTMLInputElement;
+    const csv = readFileSync('tests/fixtures/onshape-inspection.csv', 'utf8');
+    fireEvent.change(input, { target: { files: [new File([csv], 'housing.csv')] } });
+    const panel = await screen.findByRole('region', { name: 'Pick dimensions from housing.csv' });
+    expect(within(panel).getAllByTestId('import-row')).toHaveLength(4);
+    expect(panel).toHaveTextContent('2 angle or geometric rows were left out');
+    expect(within(panel).getByLabelText('Add #6 Distance 27.8')).not.toBeChecked();
+    await user.click(within(panel).getByLabelText('Add #3 Diameter 8'));
+    await user.click(within(panel).getByRole('button', { name: /#2 Distance 12: opens the gap/ }));
+    await user.click(within(panel).getByRole('button', { name: 'Add 2 dimensions' }));
+    expect(screen.queryByRole('region', { name: /Pick dimensions/ })).toBeNull();
+    expect(rows()).toHaveLength(4);
+    expect(screen.getByRole('status')).toHaveTextContent('Added 2 dimensions from housing.csv');
+    expect(screen.getByLabelText('Name of row 4')).toHaveValue('#2 Distance 12');
+
+    fireEvent.change(input, { target: { files: [new File([csv], 'again.csv')] } });
+    await user.click(await screen.findByRole('button', { name: 'Cancel' }));
+    expect(rows()).toHaveLength(4);
+    fireEvent.change(input, { target: { files: [new File(['a,b'], 'bad.csv')] } });
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('bad.csv: No "Nominal value" column'));
+    fireEvent.change(input, { target: { files: [new File(['Type,Nominal value\nAngle,90'], 'angles.csv')] } });
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('angles.csv has no length dimensions'));
   });
 
   it('downloads the stack and report, and prints', async () => {

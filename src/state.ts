@@ -7,6 +7,7 @@ export type Action =
   | { type: 'spec'; patch: Partial<SpecLimits> }
   | { type: 'units'; units: Units }
   | { type: 'addDim'; dim?: Partial<Dimension> }
+  | { type: 'addDims'; dims: Partial<Dimension>[] }
   | { type: 'updateDim'; id: string; patch: Partial<Dimension> }
   | { type: 'removeDim'; id: string }
   | { type: 'moveDim'; id: string; delta: -1 | 1 }
@@ -29,6 +30,8 @@ export function reducer(stack: Stack, action: Action): Stack {
       const n = stack.dimensions.length + 1;
       return { ...stack, dimensions: [...stack.dimensions, newDimension({ name: `Dimension ${n}`, ...base, ...action.dim })] };
     }
+    case 'addDims':
+      return { ...stack, dimensions: [...stack.dimensions, ...action.dims.map((d) => newDimension(d))] };
     case 'updateDim':
       return { ...stack, dimensions: stack.dimensions.map((d) => (d.id === action.id ? { ...d, ...action.patch } : d)) };
     case 'removeDim':
